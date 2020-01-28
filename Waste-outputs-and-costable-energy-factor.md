@@ -8,23 +8,25 @@ The calculation of marginal costs of a node is based on:
 2. The cost of CO<sub>2</sub> emissions,
 3. The variable operation and maintenance costs.
 
-The first two of these are based on the inputs to the node and assume that *all* of the node outputs contribute to that cost. Assume that the above gas plant has the following outputs:
+The first two are based on the inputs to the node and assume that *all* of the node outputs contribute to that cost.
+
+The above gas plant has the following outputs:
 
 * Electricity: 45%
 * Loss: 15%
 * Steam / Hot water: 30%
 
-... and the following costs:
+... and costs:
 
 * Input carrier costs: €10
 * CO<sub>2</sub> costs: €10
 * Operation and maintenance costs: €10
 
-The marginal costs of this plant will be €30. However, if the heat is waste – a free byproduct of the conversion of gas to electricity – it should not be be considered when calculating the costs. It is therefore possible to declare that a node has one or more `waste_outputs`: carriers which will be ignored when calculating carrier and CO<sub>2</sub> costs.
+The marginal costs of this plant will be €30. However, if the heat is waste – a free byproduct of the conversion of gas to electricity – it should not be be considered when calculating the costs. It is therefore possible to declare that a node has one or more waste outputs: carriers which will be ignored when calculating carrier and CO<sub>2</sub> costs.
 
-*Note: In ETEngine the `marginal_costs` method returns the cost of generating one more unit of electricity, so the real marginal costs returned will be €66.66 (€30 / 0.45).*
+*Note: In ETEngine the `marginal_costs` method returns the cost of generating one more unit of electricity, so the real marginal costs returned will be €66.67 (€30 / 0.45).*
 
-If we now configure the steam / hot waster output as waste, the model will calculate costs based only on the electricity output and the portion of loss which can be attributed to electricity. 60% of the loss is due to electricity production (45 / (45 + 30)). The "costable energy factor" of this node is 0.54:
+If we now configure the steam / hot water output as waste, the model will calculate costs based only on the electricity output and the portion of loss which can be attributed to electricity. 60% of the loss is due to electricity production (45 / (45 + 30)). The "costable energy factor" of this node is 0.54:
 
 * Electricity: 45% = 0.45
 * Loss: 9% = 0.9
@@ -36,11 +38,11 @@ The resulting individual costs are:
 * CO<sub>2</sub> costs: €5.40
 * Operation and maintenance costs: €10.00
 
-The final marginal cost is therefore €20.80. This can have a dramatic effect on the ordering of plants in the electricity merit order.
+The final marginal cost is therefore €20.80. This can have a dramatic effect on the ordering of plants in a merit order.
 
 ### How to use
 
-To configure a waste output on a node, add the following line to the node document:
+To configure a waste output on a node, add the following line to the node document, replacing "steam_hot_water" with the name of the waste carrier:
 
 ```
 - waste_outputs = [steam_hot_water]
@@ -52,9 +54,9 @@ A node may have multiple waste output carriers, separated by a comma:
 - waste_outputs = [steam_hot_water, useable_heat]
 ```
 
-Do not include `loss` as a waste output. It will be treated specially with the model ignoring the share of loss which is attributed to the waste outputs.
+Do not include `loss` as a waste output. It will be treated specially, with the model ignoring the share of loss which is attributed to the waste outputs.
 
-ETSource will verify that the output carriers exist on the node. Ensure that the carriers exist either by connecting one or more output edges to another node, or by declaring the output slots explicitly in the node document:
+ETSource will verify that the output carriers exist on the node. Create the outputs by connecting one or more output edges to another node, or by declaring the output slots explicitly in the node document:
 
 ```
 - output.electricity = 0.45
