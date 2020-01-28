@@ -1,6 +1,6 @@
 Some nodes in the model convert energy from one carrier to another, while also outputting waste energy; a byproduct of the main conversion. This waste energy may be unwanted and unused, or may be directed elsewhere for use in another node.
 
-For example, a gas power plant may take gas as input, while outputting electricity as its main "conversion". However, the process of producing electricity also produces waste heat. This heat may be used in a heat network.
+For example, a gas power plant may take gas as input, while outputting electricity as its main conversion. However, the process of producing electricity also produces waste heat. This heat may be used in a heat network.
 
 The calculation of marginal costs of a node is based on:
 
@@ -20,7 +20,9 @@ The first two of these are based on the inputs to the node and assume that *all*
 * CO<sub>2</sub> costs: €10
 * Operation and maintenance costs: €10
 
-The marginal costs of this plant will be €30. However, if the heat is considered waste – a free byproduct of the conversion of gas to electricity – it should not be be considered when calculating the costs. It is therefore possible to declare that a node has one or more `waste_outputs`: carriers which will be ignored when calculating carrier and CO<sub>2</sub> costs.
+The marginal costs of this plant will be €30. However, if the heat is waste – a free byproduct of the conversion of gas to electricity – it should not be be considered when calculating the costs. It is therefore possible to declare that a node has one or more `waste_outputs`: carriers which will be ignored when calculating carrier and CO<sub>2</sub> costs.
+
+*Note: In ETEngine the `marginal_costs` method returns the cost of generating one more unit of electricity, so the real marginal costs returned will be €66.66 (€30 / 0.45).*
 
 If we now configure the steam / hot waster output as waste, the model will calculate costs based only on the electricity output and the portion of loss which can be attributed to electricity. 60% of the loss is due to electricity production (45 / (45 + 30)). The "costable energy factor" of this node is 0.54:
 
@@ -35,13 +37,6 @@ The resulting individual costs are:
 * Operation and maintenance costs: €10.00
 
 The final marginal cost is therefore €20.80. This can have a dramatic effect on the ordering of plants in the electricity merit order.
-
-Use of `waste_outputs` affects:
-
-* `co2_emissions_costs_per_typical_input`
-* `weighted_carrier_cost_per_mj`
-
-... and any cost calculations which use those costs (for example, `typical_costs_per_input`, `marginal_costs`, `variable_costs`, etc).
 
 ### How to use
 
@@ -66,3 +61,12 @@ ETSource will verify that the output carriers exist on the node. Ensure that the
 - output.heat = 0.3
 - output.loss = 0.15
 ```
+
+### Effects
+
+Use of `waste_outputs` affects:
+
+* `co2_emissions_costs_per_typical_input`
+* `weighted_carrier_cost_per_mj`
+
+... and any cost calculations which use those costs (for example, `typical_costs_per_input`, `marginal_costs`, `variable_costs`, etc).
