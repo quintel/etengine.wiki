@@ -71,4 +71,4 @@ Use of `waste_outputs` affects:
 * `co2_emissions_costs_per_typical_input`
 * `weighted_carrier_cost_per_mj`
 
-... and any cost calculations which use those costs (for example, `typical_costs_per_input`, `marginal_costs`, `variable_costs`, etc).
+... components of `marginal_costs` but does not affect total costs of the plant (no effect on `variable_costs`, `fuel_costs` etc).
